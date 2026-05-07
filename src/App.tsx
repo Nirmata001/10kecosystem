@@ -215,8 +215,13 @@ export default function App() {
     return () => clearTimeout(handler);
   }, [selectedTraits, fetchNFTs]);
 
+  useEffect(() => {
+    console.log('selectedTraits changed:', selectedTraits);
+  }, [selectedTraits]);
+
   // Handle trait selection
   const toggleTrait = (type: string, value: string) => {
+    console.log('toggleTrait called:', type, value);
     setSelectedTraits(prev => {
       const current = prev[type] || [];
       if (current.includes(value)) {
