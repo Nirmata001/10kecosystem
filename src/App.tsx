@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'motion/react';
-import { Bot, Rocket, ChevronDown, Github, Twitter, Globe, ExternalLink, ArrowRight } from 'lucide-react';
+import { Bot, Rocket, ChevronDown, Github, ExternalLink, ArrowRight } from 'lucide-react';
 import Lenis from 'lenis';
 
 // --- Data ---
@@ -16,6 +16,7 @@ interface EcosystemApp {
   description: string
   website: string
   twitter: string
+  discord: string
 }
 
 const ECOSYSTEM_APPS: EcosystemApp[] = [
@@ -28,6 +29,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: 'Biggest bonus possible, exclusive for 10k Squad holders.',
     website: 'https://magmastaking.xyz',
     twitter: 'https://x.com/MagmaStaking',
+    discord: 'https://discord.gg/magmastaking',
   },
   {
     name: 'Neverland',
@@ -38,6 +40,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: 'Earn more Pearls by holding your 10K Squad NFT.',
     website: 'https://neverland.money',
     twitter: 'https://x.com/Neverland_Money',
+    discord: 'https://discord.gg/neverland',
   },
   {
     name: 'Kintsu',
@@ -48,6 +51,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: 'Exclusive boost for Kintsu trait NFT holders in the 10K Squad.',
     website: 'https://kintsu.xyz',
     twitter: 'https://x.com/Kintsu',
+    discord: 'https://discord.gg/kintsu',
   },
   {
     name: 'Pingu',
@@ -58,6 +62,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: '2nd Tier Referral Program exclusively for 10K Squad holders.',
     website: 'https://pingu.exchange',
     twitter: 'https://x.com/PinguExchange',
+    discord: 'https://discord.gg/WQ3s4uCD',
   },
   {
     name: 'Bean',
@@ -68,6 +73,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: 'Earn boosted points on Bean DEX by holding your Squad NFT.',
     website: 'https://bean.exchange',
     twitter: 'https://x.com/Bean_DEX',
+    discord: 'https://discord.gg/beanex',
   },
   {
     name: 'Sherpa',
@@ -78,6 +84,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: 'Point boost on Vault deposits for 5 10K Squad NFT holders.',
     website: 'https://gmon.link/sherpa',
     twitter: 'https://x.com/Sherpa_trade',
+    discord: 'https://discord.com/invite/25y9m9zTjT',
   },
   {
     name: 'Haha Wallet',
@@ -88,6 +95,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: 'Earn boosted Karma points with your 10K Squad NFT.',
     website: 'https://haha.me',
     twitter: 'https://x.com/haha_app',
+    discord: 'https://discord.gg/hahawallet',
   },
   {
     name: 'Fluffle',
@@ -98,6 +106,7 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: '15 free raffle tickets worth 15 hours of work at Pass purchase.',
     website: 'https://fluffle.world',
     twitter: 'https://x.com/fluffleworld',
+    discord: 'http://discord.gg/fluffleapp',
   },
   {
     name: 'Cultverse',
@@ -108,12 +117,35 @@ const ECOSYSTEM_APPS: EcosystemApp[] = [
     description: 'Priority access, exclusive raffles, future perks and permanent Gem boost.',
     website: 'https://cultverse.ai',
     twitter: 'https://x.com/cultverse_ai',
+    discord: 'http://discord.gg/cultverse',
   },
 ]
 
 const CATEGORIES: Category[] = ['All', 'Staking', 'DEX', 'Lending', 'Wallet', 'Perps', 'Vault', 'GameFi']
 
 // --- Components ---
+
+const XIcon = ({ className }: { className?: string }) => (
+  <svg 
+    viewBox="0 0 24 24" 
+    aria-hidden="true" 
+    className={className}
+    fill="currentColor"
+  >
+    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.294 19.497h2.039L6.486 3.24H4.298l13.31 17.41z" />
+  </svg>
+);
+
+const DiscordIcon = ({ className }: { className?: string }) => (
+  <svg 
+    viewBox="0 0 127.14 96.36" 
+    aria-hidden="true" 
+    className={className}
+    fill="currentColor"
+  >
+    <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.06,72.06,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.71,32.65-1.82,56.6.48,80.1a105.73,105.73,0,0,0,32.22,16.26,77.7,77.7,0,0,0,7.12-11.58,64.8,64.8,0,0,1-10.12-4.78c.85-.63,1.66-1.3,2.44-2a74.77,74.77,0,0,0,62.1,0c.78.68,1.59,1.35,2.44,2a64.8,64.8,0,0,1-10.12,4.78,77.7,77.7,0,0,0,7.12,11.58,105.69,105.69,0,0,0,32.22-16.26C129.46,51.67,121.57,28.26,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+  </svg>
+);
 
 const AppCard: React.FC<{ app: EcosystemApp }> = ({ app }) => {
   return (
@@ -143,7 +175,7 @@ const AppCard: React.FC<{ app: EcosystemApp }> = ({ app }) => {
 
       {/* Benefit Badge */}
       <div className='bg-brand-pink/10 border border-brand-pink/20 rounded-2xl px-4 py-3'>
-        <p className='text-sm font-black text-brand-pink uppercase tracking-wide'>{app.benefit}</p>
+        <p className='text-sm font-black text-white uppercase tracking-wide'>{app.benefit}</p>
       </div>
 
       {/* Description */}
@@ -153,10 +185,10 @@ const AppCard: React.FC<{ app: EcosystemApp }> = ({ app }) => {
       <div className='flex items-center justify-between pt-4 border-t border-white/5'>
         <div className='flex items-center gap-3'>
           <a href={app.twitter} target='_blank' rel='noreferrer' className='text-white/30 hover:text-brand-pink transition-colors'>
-            <Twitter className='w-4 h-4' />
+            <XIcon className='w-4 h-4' />
           </a>
-          <a href={app.website} target='_blank' rel='noreferrer' className='text-white/30 hover:text-brand-pink transition-colors'>
-            <Globe className='w-4 h-4' />
+          <a href={app.discord} target='_blank' rel='noreferrer' className='text-white/30 hover:text-brand-pink transition-colors'>
+            <DiscordIcon className='w-4 h-4' />
           </a>
         </div>
         
@@ -177,6 +209,7 @@ const AppCard: React.FC<{ app: EcosystemApp }> = ({ app }) => {
 export default function App() {
   const { scrollY, scrollYProgress } = useScroll();
   const [selectedCategory, setSelectedCategory] = useState<Category>('All');
+  const [videoLoaded, setVideoLoaded] = useState(false);
 
   // Smooth Scroll Initialization
   useEffect(() => {
@@ -208,18 +241,66 @@ export default function App() {
 
   return (
     <div className="relative bg-black text-white selection:bg-brand-pink selection:text-white">
+      {/* Synchronization Loader Overlay */}
+      <AnimatePresence>
+        {!videoLoaded && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1, ease: "circOut" }}
+            className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center gap-8"
+          >
+            <motion.div
+              animate={{ 
+                scale: [1, 1.05, 1],
+                opacity: [0.6, 1, 0.6],
+                rotate: [0, 5, 0, -5, 0]
+              }}
+              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+            >
+              <img 
+                src="https://pbs.twimg.com/profile_images/1954851397649711104/evoBVFM0_400x400.jpg" 
+                alt="Squad Syncing..." 
+                className="w-24 h-24 rounded-3xl border border-white/20 shadow-glow object-cover"
+              />
+            </motion.div>
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-32 h-[2px] bg-white/5 rounded-full overflow-hidden">
+                <motion.div 
+                  initial={{ width: 0 }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 2, ease: "easeInOut" }}
+                  className="h-full bg-brand-pink shadow-glow"
+                />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Background Video */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
         <video
           src="/Untitled video.mp4"
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-50 scale-110"
+          onCanPlayThrough={() => setVideoLoaded(true)}
+          className="w-full h-full object-cover opacity-60 scale-105 contrast-[1.1] brightness-[0.9] saturate-[1.1]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
-        <div className="absolute inset-0 bg-brand-bg/10" />
+        
+        {/* Cinematic Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/20" />
+        
+        {/* Noise/Grain Treatment - Makes compressed video look cinematic */}
+        <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+        
+        {/* Subtle Scanline Effect */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.02),rgba(0,255,0,0.01),rgba(0,0,255,0.02))] bg-[length:100%_4px,3px_100%] pointer-events-none" />
+        
+        <div className="absolute inset-0 bg-brand-bg/5" />
       </div>
 
       {/* Ambient Lights */}
@@ -349,13 +430,15 @@ export default function App() {
                   <p className="text-white/60 font-medium text-lg leading-relaxed">
                     Interested in offering exclusive benefits to the 10K Squad community? Join our growing partner network and boost your protocol.
                   </p>
-                  <div className="flex flex-col sm:flex-row justify-center gap-4">
-                    <button className="h-14 px-10 rounded-2xl bg-brand-pink font-black uppercase text-xs tracking-widest hover:scale-105 active:scale-95 transition-all shadow-glow flex items-center justify-center gap-3">
-                       Apply Now <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <button className="h-14 px-10 rounded-2xl bg-white/5 border border-white/10 font-black uppercase text-xs tracking-widest hover:bg-white/10 transition-all">
-                       Documentation
-                    </button>
+                  <div className="flex justify-center">
+                    <a 
+                      href="https://x.com/the10kSquad?s=20" 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="h-14 px-12 rounded-2xl bg-brand-pink font-black uppercase text-xs tracking-widest hover:scale-105 active:scale-95 transition-all shadow-glow flex items-center justify-center gap-3 text-white"
+                    >
+                       Contact Us <ArrowRight className="w-4 h-4" />
+                    </a>
                   </div>
                </div>
             </div>
@@ -367,12 +450,15 @@ export default function App() {
       <footer className="py-20 px-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8 bg-transparent relative z-10 text-[10px] font-black uppercase tracking-[0.3em] text-white/30 italic">
         <div className="flex flex-col gap-2">
           <span>Ecosystem Partners: 9 Apps</span>
-          <span className="opacity-60">Network: Monad Mainnet</span>
+          <span className="opacity-60">Monad Mainnet</span>
         </div>
         <div className="flex items-center gap-8">
-           <Twitter className="w-5 h-5 cursor-pointer hover:text-white transition-all shadow-glow-hover" />
-           <Github className="w-5 h-5 cursor-pointer hover:text-white transition-all shadow-glow-hover" />
-           <Globe className="w-5 h-5 cursor-pointer hover:text-white transition-all shadow-glow-hover" />
+           <a href="https://x.com/Michelangelo_0_" target="_blank" rel="noreferrer">
+             <XIcon className="w-5 h-5 cursor-pointer hover:text-white transition-all shadow-glow-hover" />
+           </a>
+           <a href="https://github.com/Nirmata001" target="_blank" rel="noreferrer">
+             <Github className="w-5 h-5 cursor-pointer hover:text-white transition-all shadow-glow-hover" />
+           </a>
         </div>
         <div className="text-right">
           <span>10K Squad © 2026</span><br/>
