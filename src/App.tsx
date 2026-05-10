@@ -209,7 +209,7 @@ const AppCard: React.FC<{ app: EcosystemApp }> = ({ app }) => {
 export default function App() {
   const { scrollY, scrollYProgress } = useScroll();
   const [selectedCategory, setSelectedCategory] = useState<Category>('All');
-  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [bgLoaded, setBgLoaded] = useState(false);
 
   // Smooth Scroll Initialization
   useEffect(() => {
@@ -243,7 +243,7 @@ export default function App() {
     <div className="relative bg-black text-white selection:bg-brand-pink selection:text-white">
       {/* Synchronization Loader Overlay */}
       <AnimatePresence>
-        {!videoLoaded && (
+        {!bgLoaded && (
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -278,15 +278,11 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Background Video */}
+      {/* Background Image */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
-        <video
-          src="/video.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          onCanPlayThrough={() => setVideoLoaded(true)}
+        <img
+          src="/look_at_these_202604250051.jpeg"
+          onLoad={() => setBgLoaded(true)}
           className="w-full h-full object-cover opacity-60 scale-105 contrast-[1.1] brightness-[0.9] saturate-[1.1]"
         />
         
@@ -338,7 +334,7 @@ export default function App() {
           transition={{ duration: 1 }}
           className="max-w-4xl"
         >
-          <span className="text-xs font-black uppercase tracking-[0.4em] text-brand-pink mb-6 block italic">the 10ksquad</span>
+          <span className="text-xs font-black uppercase tracking-[0.4em] text-brand-pink mb-6 block italic">the 10k squad</span>
           <h1 className="text-7xl md:text-[10rem] font-display font-black leading-[0.8] mb-12 tracking-tighter italic sleek-gradient-text uppercase">
             ECOSYSTEM<br />
             <span className="text-white">DIRECTORY</span>
@@ -367,10 +363,10 @@ export default function App() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-300 ${
+                className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-300 backdrop-blur-md ${
                   selectedCategory === cat
                     ? 'bg-brand-pink text-white shadow-glow translate-y-[-2px]'
-                    : 'bg-white/5 text-white/40 hover:bg-white/10 hover:text-white'
+                    : 'bg-white/5 border border-white/5 text-white/40 hover:bg-white/10 hover:border-white/20 hover:text-white'
                 }`}
               >
                 {cat}
