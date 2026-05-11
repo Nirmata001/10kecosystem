@@ -386,13 +386,39 @@ export default function App() {
           </div>
 
           {/* Apps Grid */}
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto px-6 pb-40'>
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto'>
             <AnimatePresence mode='popLayout'>
               {filteredApps.map(app => (
                 <AppCard key={app.name} app={app} />
               ))}
             </AnimatePresence>
           </div>
+
+          {/* NFT Acquisition Call to Action */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="sleek-glass rounded-[32px] p-10 md:p-16 text-center space-y-6 relative overflow-hidden mt-20"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-brand-pink/5 via-transparent to-brand-purple/5 pointer-events-none" />
+            <h2 className="text-3xl md:text-5xl font-display font-black uppercase italic tracking-tight relative z-10">
+              Ready to <span className="text-brand-pink">Join the Squad?</span>
+            </h2>
+            <p className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto font-medium relative z-10">
+              Get your 10K Squad NFT today and unlock all the exclusive points boosts, multipliers, and perks across the Monad ecosystem.
+            </p>
+            <div className="pt-4 relative z-10">
+              <a
+                href="https://opensea.io/collection/the-10k-squad-350905768"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black font-black uppercase text-xs tracking-[0.2em] rounded-2xl hover:bg-brand-pink hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl"
+              >
+                Get your Squad NFT <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </motion.div>
 
           {/* Empty State */}
           {filteredApps.length === 0 && (
