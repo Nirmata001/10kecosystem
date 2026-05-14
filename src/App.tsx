@@ -281,7 +281,7 @@ export default function App() {
       {/* Background Image */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
         <img
-          src="/look_at_these_202604250051.jpeg"
+          src="/generate_another_image,_same_vibe_202605141250.jpeg"
           onLoad={() => setBgLoaded(true)}
           className="w-full h-full object-cover opacity-60 scale-105 contrast-[1.1] brightness-[0.9] saturate-[1.1]"
         />
